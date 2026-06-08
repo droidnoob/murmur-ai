@@ -22,9 +22,9 @@ classifiers = [
 
 # Core deps — ThreadBackend works out of the box, no broker required.
 dependencies = [
-    "pydantic==2.13.3",
-    "pydantic-ai==1.93.0",
-    "faststream==0.6.7",
+    "pydantic==2.13.4",
+    "pydantic-ai==1.106.0",
+    "faststream==0.7.1",
     "structlog==25.5.0",
     "pyyaml>=6.0",
 ]
@@ -32,19 +32,19 @@ dependencies = [
 # Optional broker support. faststream uses `rabbit` (singular), not `rabbitmq` —
 # we expose `rabbitmq` as the user-facing extra name and map it across.
 [project.optional-dependencies]
-kafka = ["faststream[kafka]==0.6.7"]
-nats = ["faststream[nats]==0.6.7"]
-rabbitmq = ["faststream[rabbit]==0.6.7"]
-redis = ["faststream[redis]==0.6.7"]
+kafka = ["faststream[kafka]==0.7.1"]
+nats = ["faststream[nats]==0.7.1"]
+rabbitmq = ["faststream[rabbit]==0.7.1"]
+redis = ["faststream[redis]==0.7.1"]
 
 # Convenience: every broker FastStream supports. Use when you don't want
 # to enumerate ``[kafka,nats,rabbitmq,redis]`` and the JobBackend should
 # be able to talk to any of them out of the box.
 all-brokers = [
-    "faststream[kafka]==0.6.7",
-    "faststream[nats]==0.6.7",
-    "faststream[rabbit]==0.6.7",
-    "faststream[redis]==0.6.7",
+    "faststream[kafka]==0.7.1",
+    "faststream[nats]==0.7.1",
+    "faststream[rabbit]==0.7.1",
+    "faststream[redis]==0.7.1",
 ]
 
 # Server / HTTP API. Required by murmur.server.AgentServer.
@@ -100,10 +100,10 @@ uvloop = ["uvloop>=0.21,<1.0"]
 # you only want broker drivers.
 all = [
     # brokers
-    "faststream[kafka]==0.6.7",
-    "faststream[nats]==0.6.7",
-    "faststream[rabbit]==0.6.7",
-    "faststream[redis]==0.6.7",
+    "faststream[kafka]==0.7.1",
+    "faststream[nats]==0.7.1",
+    "faststream[rabbit]==0.7.1",
+    "faststream[redis]==0.7.1",
     # server
     "fastapi>=0.115.0,<1.0",
     "uvicorn>=0.32.0,<1.0",
@@ -150,10 +150,10 @@ dev = [
     # All four broker extras pulled in so tests can use FastStream's
     # ``TestKafkaBroker`` / ``TestNatsBroker`` / ``TestRabbitBroker`` /
     # ``TestRedisBroker`` (in-memory, no Docker needed).
-    "faststream[kafka]==0.6.7",
-    "faststream[nats]==0.6.7",
-    "faststream[rabbit]==0.6.7",
-    "faststream[redis]==0.6.7",
+    "faststream[kafka]==0.7.1",
+    "faststream[nats]==0.7.1",
+    "faststream[rabbit]==0.7.1",
+    "faststream[redis]==0.7.1",
     # Real-broker integration tests — gated on Docker availability via
     # ``@pytest.mark.integration``. Only loaded when ``pytest -m integration``
     # is invoked; the unit suite never imports them.
